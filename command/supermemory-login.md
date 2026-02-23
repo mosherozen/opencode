@@ -1,5 +1,6 @@
 ---
 description: Authenticate with Supermemory via browser
+agent: dev
 ---
 
 # Supermemory Login

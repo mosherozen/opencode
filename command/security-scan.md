@@ -3,6 +3,8 @@ description: Run a security scan on the codebase
 agent: code-review
 ---
 
+The user's arguments are available in `$ARGUMENTS`. If arguments specify a path or scope, limit the scan accordingly.
+
 ## Instructions
 
 1. Perform a comprehensive security audit of the codebase:

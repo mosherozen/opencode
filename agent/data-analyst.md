@@ -12,6 +12,16 @@ tools:
   webfetch: false
   write: false
   edit: false
+permission:
+  bash:
+    "rm *": deny
+    "mv *": deny
+    "cp *": deny
+    "chmod *": deny
+    "chown *": deny
+    "sudo *": deny
+    "git push*": deny
+    "git reset*": deny
 ---
 
 # DataAnalyst: Databricks Data Analysis Specialist

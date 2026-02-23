@@ -99,7 +99,7 @@ jobs:
           globs: |
             **/*.md
             !node_modules/**
-        continue-on-error: true  # Non-blocking for now — enable after cleanup
+        continue-on-error: true  # TODO: Remove continue-on-error after initial markdown cleanup pass
 
   count-report:
     name: Configuration Report

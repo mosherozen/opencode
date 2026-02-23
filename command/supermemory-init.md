@@ -1,5 +1,6 @@
 ---
 description: Initialize Supermemory with comprehensive codebase knowledge
+agent: general
 ---
 
 # Initializing Supermemory

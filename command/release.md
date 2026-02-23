@@ -3,6 +3,8 @@ description: Create a versioned release with changelog and git tag
 agent: dev
 ---
 
+The user's arguments are available in `$ARGUMENTS`. Parse the version bump type (patch, minor, major) from the arguments.
+
 Load skill{{ name: "github" }} for release workflow patterns.
 
 ## Instructions

@@ -3,6 +3,8 @@ description: Deploy an application to a target environment (local, k3s, azure)
 agent: dev
 ---
 
+The user's arguments are available in `$ARGUMENTS`. Parse the deployment target (local, k3s, azure) from the arguments.
+
 ## Instructions
 
 1. Parse the deployment target from the user's request:

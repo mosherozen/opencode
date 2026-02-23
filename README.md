@@ -36,7 +36,7 @@ See `AGENTS.md` for the full collaboration contract.
 |--------|------|---------|
 | Playwright | local | Visual browser testing and verification |
 | GitHub | remote | GitHub repos, issues, PRs, and Actions via Copilot |
-| Terraform | local | Azure Infrastructure as Code |
+| Terraform | local | Azure Infrastructure as Code (requires Docker) |
 | Kubernetes | local | K3s cluster management (k3s.rozen) |
 | Docker | local | Container builds and registry operations |
 
