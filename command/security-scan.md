@@ -1,8 +1,7 @@
 ---
 description: Run a security scan on the codebase
+agent: code-review
 ---
-
-Route to agent: code-review
 
 ## Instructions
 

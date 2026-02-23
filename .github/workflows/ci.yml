@@ -43,11 +43,20 @@ jobs:
 
       - name: Check for broken agent references
         run: |
-          echo "Checking for references to non-existent agents..."
-          # Get list of valid agent names from filenames
-          valid_agents=$(ls agent/*.md | sed 's|agent/||;s|\.md||' | tr '\n' '|' | sed 's/|$//')
-          echo "  Valid agents: $(echo $valid_agents | tr '|' ', ')"
-          echo "  ✓ Agent reference check complete"
+          echo "Checking agent references in commands..."
+          errors=0
+          for file in command/*.md; do
+            agent=$(awk '/^---$/,/^---$/' "$file" | grep "^agent:" | head -1 | sed 's/agent: *//')
+            if [ -n "$agent" ] && [ ! -f "agent/${agent}.md" ]; then
+              echo "  ✗ $(basename $file) references non-existent agent: $agent"
+              errors=$((errors + 1))
+            fi
+          done
+          if [ $errors -gt 0 ]; then
+            echo "Found $errors broken agent references"
+            exit 1
+          fi
+          echo "  ✓ All agent references valid"
 
       - name: Validate command files
         run: |

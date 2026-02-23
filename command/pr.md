@@ -3,6 +3,8 @@ description: Create a pull request for the current branch
 agent: dev
 ---
 
+Load skill{{ name: "github" }} for PR best practices and patterns.
+
 Create a pull request for the current branch against `main`.
 
 ## Instructions

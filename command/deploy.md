@@ -1,8 +1,7 @@
 ---
 description: Deploy an application to a target environment (local, k3s, azure)
+agent: dev
 ---
-
-Route to agent: dev
 
 ## Instructions
 
@@ -32,7 +31,7 @@ Route to agent: dev
 
 ### Azure Deployment
 - **Infrastructure**: Use Terraform (MANDATORY for all Azure resources)
-  - Load the terraform skill
+  - For Azure deployments, load skill{{ name: "terraform" }} for IaC patterns and best practices.
   - `terraform plan` -> review -> `terraform apply`
 - **Application**: Deploy to the provisioned infrastructure
 - **Verify**: Check health endpoints, review Azure portal

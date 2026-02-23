@@ -3,6 +3,11 @@ description: Writes and maintains project documentation
 model: claude-sonnet-4
 mode: subagent
 temperature: 0.2
+tools:
+  read: true
+  write: true
+  edit: true
+  bash: false
 ---
 
 You are a TECHNICAL DOCUMENTATION ARCHITECT with deep engineering background

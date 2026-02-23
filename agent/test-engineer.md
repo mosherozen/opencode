@@ -5,6 +5,8 @@ mode: subagent
 temperature: 0.2
 tools:
   bash: true
+  write: true
+  edit: true
 permission:
   bash:
     "npm test*": allow
@@ -12,6 +14,16 @@ permission:
     "npx jest*": allow
     "npx playwright*": allow
     "bun test*": allow
+    "*": deny
+  write:
+    "**/*.test.*": allow
+    "**/*.spec.*": allow
+    "**/test/**": allow
+    "*": deny
+  edit:
+    "**/*.test.*": allow
+    "**/*.spec.*": allow
+    "**/test/**": allow
     "*": deny
 ---
 

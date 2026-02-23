@@ -1,8 +1,7 @@
 ---
 description: Check code quality and style issues across the codebase
+agent: code-review
 ---
-
-Route to agent: code-review
 
 ## Instructions
 

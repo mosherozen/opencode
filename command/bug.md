@@ -1,17 +1,19 @@
 ---
 description: Create a GitHub issue for a bug report
-agent: bug-hunter
+agent: dev
 ---
+
+Load skill{{ name: "github" }} for issue creation patterns.
 
 Investigate a bug the user describes and file a structured GitHub issue.
 
 ## Instructions
 
-1. Investigate the bug the user describes:
+1. Use @bug-hunter to investigate the bug the user describes:
    - Search the codebase for relevant code
    - Identify the likely root cause
    - Determine severity (critical, high, medium, low)
-2. Create a structured bug report:
+2. Based on investigation findings, create a structured bug report:
    - Title: Clear, concise description of the bug
    - Description: What's happening and why
    - Steps to Reproduce: Based on investigation

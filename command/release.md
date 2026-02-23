@@ -1,8 +1,9 @@
 ---
 description: Create a versioned release with changelog and git tag
+agent: dev
 ---
 
-Route to agent: dev
+Load skill{{ name: "github" }} for release workflow patterns.
 
 ## Instructions
 
