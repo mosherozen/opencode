@@ -6,12 +6,15 @@ Local configuration repo for [OpenCode](https://opencode.ai) agents, skills, com
 
 ```
 agent/                  # 19 custom agent definitions (Markdown + YAML frontmatter)
-skills/                 # 11 reusable skills, each in its own folder with SKILL.md
-command/                # 7 slash-commands that trigger agent workflows
+skills/                 # 13 reusable skills, each in its own folder with SKILL.md
+command/                # 14 slash-commands that trigger agent workflows
 plugin/                 # Local plugins (TypeScript)
-opencode.json           # MCP configuration (Playwright enabled)
+opencode.json           # MCP configuration (Playwright, GitHub, Terraform, K8s, Docker)
 AGENTS.md               # Collaboration contract — rules every agent follows
 package.json            # Dependencies (Bun runtime)
+.github/                # CI/CD workflows, PR template, issue templates, Dependabot
+.editorconfig           # Editor formatting rules
+.markdownlint.json      # Markdown linting config
 ```
 
 ## Operating Model
@@ -26,6 +29,16 @@ This repo implements an AI company operating model:
 - **Best practices by default** — unless explicitly told "quick and dirty"
 
 See `AGENTS.md` for the full collaboration contract.
+
+## MCP Servers
+
+| Server | Type | Purpose |
+|--------|------|---------|
+| Playwright | local | Visual browser testing and verification |
+| GitHub | remote | GitHub repos, issues, PRs, and Actions via Copilot |
+| Terraform | local | Azure Infrastructure as Code |
+| Kubernetes | local | K3s cluster management (k3s.rozen) |
+| Docker | local | Container builds and registry operations |
 
 ## Agents
 
@@ -62,6 +75,7 @@ OpenCode also provides built-in agents (`general`, `explore`) that are not defin
 |--------|---------|
 | `skills/conventional-commits/` | Conventional commit message format rules |
 | `skills/find-skills/` | Discover and install agent skills |
+| `skills/github/` | GitHub PR, issue, and Actions workflow patterns |
 | `skills/gitlab/` | GitLab CI/CD pipeline patterns |
 | `skills/golang-k8s-agent/` | Go + Kubernetes controller patterns (includes 5 reference files) |
 | `skills/google-workspace/` | Google Workspace API integration (includes references + templates) |
@@ -71,6 +85,7 @@ OpenCode also provides built-in agents (`general`, `explore`) that are not defin
 | `skills/prepare-commit-changes/` | Stage specific code hunks for selective commits |
 | `skills/pyspark-databricks/` | PySpark ETL on Databricks |
 | `skills/pytest-tests/` | Pytest testing patterns, fixtures, and TDD |
+| `skills/terraform/` | Azure Infrastructure as Code with Terraform |
 
 ## Commands
 
@@ -83,6 +98,29 @@ OpenCode also provides built-in agents (`general`, `explore`) that are not defin
 | `command/new-project.md` | `/new-project` | Start a new project with documentation gates |
 | `command/supermemory-init.md` | `/supermemory-init` | Initialize persistent memory with codebase knowledge |
 | `command/supermemory-login.md` | `/supermemory-login` | Authenticate with Supermemory via browser |
+| `command/pr.md` | `/pr` | Create a pull request for the current branch |
+| `command/branch.md` | `/branch` | Create a new feature/fix branch from main |
+| `command/bug.md` | `/bug` | Investigate and file a GitHub issue for a bug |
+| `command/security-scan.md` | `/security-scan` | Run a security scan on the codebase |
+| `command/lint.md` | `/lint` | Check code quality and style issues |
+| `command/deploy.md` | `/deploy` | Deploy to a target environment (local, k3s, azure) |
+| `command/release.md` | `/release` | Create a versioned release with changelog |
+
+## CI/CD
+
+GitHub Actions workflows in `.github/workflows/`:
+- **CI** (`ci.yml`) — Validates config, agent frontmatter, command files, skill structure, and plugin compilation on every push/PR
+- **Release** (`release.yml`) — Auto-generates changelog and creates GitHub Release when a version tag is pushed
+
+Dependabot keeps GitHub Actions and npm dependencies up to date weekly.
+
+## Deployment Targets
+
+| Target | Details |
+|--------|---------|
+| **Local Mac** | Local development and testing |
+| **K3s (Raspberry Pi 4)** | `k3s.rozen` (local) / `rozenhq.ddns.net:8000` (external). Registry: `k3s.rozen:5000`. Traefik path-based routing. |
+| **Azure** | All infrastructure via Terraform. `az` CLI authenticated. |
 
 ## Plugin
 

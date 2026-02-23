@@ -12,6 +12,38 @@
         "@playwright/mcp@latest"
       ],
       "enabled": true
+    },
+    "github": {
+      "type": "remote",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "enabled": true
+    },
+    "terraform": {
+      "type": "local",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "-i",
+        "hashicorp/terraform-mcp-server:0.4.0"
+      ],
+      "enabled": true
+    },
+    "kubernetes": {
+      "type": "local",
+      "command": [
+        "npx",
+        "@strowk/mcp-k8s"
+      ],
+      "enabled": true
+    },
+    "docker": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "mcp-server-docker"
+      ],
+      "enabled": true
     }
   }
 }

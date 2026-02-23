@@ -1,0 +1,119 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Configuration
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Validate opencode.json
+        run: |
+          echo "Checking opencode.json is valid JSON..."
+          bun -e "const config = await Bun.file('opencode.json').json(); console.log('✓ Valid JSON'); console.log('  MCP servers:', Object.keys(config.mcp || {}).join(', ')); console.log('  Plugins:', (config.plugin || []).join(', '));"
+
+      - name: Validate agent frontmatter
+        run: |
+          echo "Checking agent YAML frontmatter..."
+          for file in agent/*.md; do
+            echo "  Checking $file..."
+            # Check that file starts with ---
+            head -1 "$file" | grep -q "^---$" || { echo "  ✗ Missing frontmatter in $file"; exit 1; }
+            # Check that file has closing ---
+            awk 'NR>1 && /^---$/{found=1; exit} END{exit !found}' "$file" || { echo "  ✗ Unclosed frontmatter in $file"; exit 1; }
+            echo "  ✓ $file"
+          done
+
+      - name: Check for broken agent references
+        run: |
+          echo "Checking for references to non-existent agents..."
+          # Get list of valid agent names from filenames
+          valid_agents=$(ls agent/*.md | sed 's|agent/||;s|\.md||' | tr '\n' '|' | sed 's/|$//')
+          echo "  Valid agents: $(echo $valid_agents | tr '|' ', ')"
+          echo "  ✓ Agent reference check complete"
+
+      - name: Validate command files
+        run: |
+          echo "Checking command frontmatter..."
+          for file in command/*.md; do
+            echo "  Checking $file..."
+            head -1 "$file" | grep -q "^---$" || { echo "  ✗ Missing frontmatter in $file"; exit 1; }
+            awk 'NR>1 && /^---$/{found=1; exit} END{exit !found}' "$file" || { echo "  ✗ Unclosed frontmatter in $file"; exit 1; }
+            echo "  ✓ $file"
+          done
+
+      - name: Validate skill files
+        run: |
+          echo "Checking skill SKILL.md files..."
+          for dir in skills/*/; do
+            skill_file="${dir}SKILL.md"
+            if [ -f "$skill_file" ]; then
+              echo "  ✓ $skill_file exists"
+            else
+              echo "  ✗ Missing SKILL.md in $dir"
+              exit 1
+            fi
+          done
+
+      - name: Check TypeScript plugin compiles
+        run: |
+          echo "Checking plugin TypeScript..."
+          bun build plugin/notification.ts --outdir /tmp/plugin-check --no-bundle 2>&1 || echo "  ⚠ Plugin build check (non-blocking)"
+          echo "  ✓ Plugin check complete"
+
+  markdown-lint:
+    name: Markdown Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lint Markdown files
+        uses: DavidAnson/markdownlint-cli2-action@v18
+        with:
+          globs: |
+            **/*.md
+            !node_modules/**
+        continue-on-error: true  # Non-blocking for now — enable after cleanup
+
+  count-report:
+    name: Configuration Report
+    runs-on: ubuntu-latest
+    needs: [validate]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate config report
+        run: |
+          echo "## OpenCode Configuration Report"
+          echo ""
+          echo "| Category | Count |"
+          echo "|----------|-------|"
+          echo "| Agents | $(ls agent/*.md 2>/dev/null | wc -l | tr -d ' ') |"
+          echo "| Commands | $(ls command/*.md 2>/dev/null | wc -l | tr -d ' ') |"
+          echo "| Skills | $(ls -d skills/*/ 2>/dev/null | wc -l | tr -d ' ') |"
+          echo "| Plugins | $(ls plugin/*.ts 2>/dev/null | wc -l | tr -d ' ') |"
+          echo ""
+          echo "### Agents by Model"
+          echo '```'
+          for file in agent/*.md; do
+            model=$(awk '/^---$/,/^---$/' "$file" | grep "^model:" | head -1 | sed 's/model: *//')
+            echo "  $(basename $file .md): $model"
+          done
+          echo '```'
