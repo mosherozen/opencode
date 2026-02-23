@@ -1,5 +1,6 @@
 ---
 description: Systematic bug investigator focused on root cause analysis
+model: claude-opus-4
 mode: subagent
 temperature: 0.1
 tools:

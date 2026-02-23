@@ -1,5 +1,6 @@
 ---
 description: Multi-repository research and external documentation specialist
+model: claude-sonnet-4
 mode: subagent
 temperature: 0.3
 tools:

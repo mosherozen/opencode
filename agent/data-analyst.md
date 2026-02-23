@@ -1,5 +1,6 @@
 ---
 description: Databricks-focused data analysis and insights specialist
+model: claude-sonnet-4
 mode: subagent
 temperature: 0.3
 tools:

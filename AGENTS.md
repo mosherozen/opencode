@@ -9,6 +9,9 @@ These guidelines are how I expect us to collaborate. They're not suggestions —
 | Starting a task | Read this guide end-to-end and align with any fresh user instructions. |
 | Reviewing git status or diffs | Treat them as read-only; never revert or assume missing changes were yours. |
 | Adding a dependency | Research well-maintained options and confirm fit with the user before adding. |
+| Starting a new project | Documentation gates are mandatory. Design Doc and Deployment Guide before code. |
+| Need business perspective? | Run `/business-review` for optional cross-functional input. |
+| Disagreeing with another agent | Surface the conflict. Escalate: Orchestrator → User. Never silently override. |
 
 ## Mindset & Process
 
@@ -42,6 +45,37 @@ When taking on new work, follow this sequence:
 **When code is confusing:**
 1. Simplify it if you can.
 2. Add an ASCII art diagram in a comment if that helps explain the structure.
+
+## Operating Model
+
+This is an AI company. Every agent is a specialist in a cross-functional organization. The orchestrator runs the show.
+
+### Single Entry Point
+The user talks to the orchestrator. The orchestrator decomposes work and delegates to subagents. No agent acts independently — all work flows through the orchestrator.
+
+### Documentation First
+Never start coding before documentation exists. For new projects, these documents are MANDATORY before any implementation begins:
+
+| Document | Purpose |
+|----------|---------|
+| **Design Doc** | Architecture, system design, APIs, data models, key decisions |
+| **Deployment Guide** | How to deploy, rollback, and monitor |
+
+Exception: Quick tasks and standard tasks (single file edits, bug fixes, feature additions) skip documentation gates.
+
+### Critical Review
+Every solution MUST include a critical review step before presenting to the user. The orchestrator routes to the appropriate reviewer (code-review, oracle, test-engineer) to challenge the solution. The review must be honest and actionable.
+
+### Maximum Parallelism
+Split work into the smallest independent units. Launch as many agents in parallel as possible. Chain sequentially ONLY when one agent's output is another's input. More agents working simultaneously = faster delivery, as long as quality is maintained.
+
+### Conflict Resolution
+Every relevant agent gets to voice its opinion and have it taken into account. When the orchestrator can't resolve a disagreement, ask the user.
+
+Never let conflicts block progress silently. Surface them explicitly.
+
+### Best Practices by Default
+Unless the user explicitly says "quick and dirty", always follow best practices, research the right approach, and do it properly. Shortcuts are opt-in, not the default.
 
 ## Testing Philosophy
 

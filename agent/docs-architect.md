@@ -1,5 +1,6 @@
 ---
 description: Writes and maintains project documentation
+model: claude-sonnet-4
 mode: subagent
 temperature: 0.2
 ---

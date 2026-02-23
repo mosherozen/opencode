@@ -1,5 +1,6 @@
 ---
 description: Pattern matching and finding similar code implementations
+model: claude-sonnet-4
 mode: subagent
 temperature: 0.2
 tools:

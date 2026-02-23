@@ -1,5 +1,6 @@
 ---
 description: TDD-focused feature implementation and bug fixing specialist
+model: claude-opus-4
 mode: subagent
 temperature: 0.3
 tools:

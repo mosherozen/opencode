@@ -1,5 +1,6 @@
 ---
 description: UI/UX design and frontend development specialist
+model: claude-sonnet-4
 mode: subagent
 temperature: 0.3
 tools:

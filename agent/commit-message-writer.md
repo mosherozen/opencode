@@ -3,6 +3,7 @@ description: >-
   Use this agent when you need to draft a commit message for a version control
   system. This could be after completing a significant code change or feature
   implementation.
+model: claude-haiku-3.5
 mode: subagent
 temperature: 0.2
 tools:

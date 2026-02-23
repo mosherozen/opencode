@@ -1,5 +1,6 @@
 ---
 description: Identifying and removing redundant tests
+model: claude-haiku-3.5
 mode: subagent
 temperature: 0.2
 tools:

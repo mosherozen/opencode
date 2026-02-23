@@ -1,5 +1,6 @@
 ---
 description: Git fixup and autosquash command generation specialist
+model: claude-haiku-3.5
 mode: subagent
 temperature: 0.2
 tools:
