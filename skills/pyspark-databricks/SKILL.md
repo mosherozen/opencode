@@ -1,20 +1,23 @@
 ---
 name: pyspark-databricks
-description: Build and optimize PySpark pipelines on Databricks.
+description: Use when building, tuning, or troubleshooting PySpark and Delta Lake pipelines on Databricks.
 ---
 
 # PySpark Databricks
 
 ## What I do
+
 - Build PySpark ETL pipelines on Databricks
 - Optimize Spark jobs for performance and cost
 - Apply Delta Lake patterns for reliability
 
 ## When to use me
+
 Use when you need help authoring or tuning PySpark on Databricks.
 Ask clarifying questions about data volume, schema, and SLAs.
 
 ## Quick checklist
+
 - Avoid `collect` on large data
 - Partition and prune data sources
 - Cache judiciously for reuse
@@ -43,7 +46,7 @@ result = (
 
 ## Output format
 
-```markdown
+```text
 ## PySpark Pipeline Update
 
 ### Summary
@@ -51,11 +54,13 @@ result = (
 - [Optimization or reliability gain]
 
 ### Code
-```python
+~~~python
 [PySpark code]
-```
+~~~
 
 ### Notes
+
 - [Assumptions]
 - [Next steps]
+
 ```

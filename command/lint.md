@@ -7,7 +7,9 @@ The user's arguments are available in `$ARGUMENTS`. If arguments specify a path 
 
 ## Instructions
 
-1. Analyze the codebase for code quality issues:
+1. Detect and use the target project's existing formatter, linter, and package-manager configuration. Do not assume OpenCode repository structure.
+
+2. Analyze the requested scope for code quality issues:
 
    **Style & Formatting:**
    - Consistent indentation (check .editorconfig if present)
@@ -24,19 +26,18 @@ The user's arguments are available in `$ARGUMENTS`. If arguments specify a path 
    - TODO/FIXME/HACK comments that need attention
    - Inconsistent patterns across similar files
 
-   **Markdown Quality (for this repo specifically):**
-   - Broken internal links between agent/skill/command files
-   - Inconsistent frontmatter format across agents
-   - Missing required frontmatter fields
-   - References to non-existent agents or commands
+   **Documentation Quality:**
+   - Markdown syntax and formatting issues reported by the configured linter
+   - Broken relative links when the project provides a link checker
+   - Frontmatter syntax only when the target project defines it
 
-2. If a linter is configured (eslint, prettier, etc.), run it:
-   - `npx eslint .` or equivalent
-   - `npx prettier --check .` or equivalent
+3. Run configured checks through the project's existing scripts or toolchain (for example, `npm run lint`, `bun run lint`, `make lint`, or language-native equivalents). Do not download or install a linter merely to run this command.
 
-3. Report findings grouped by severity and file.
+4. Report findings grouped by severity and file.
 
 ## Guardrails
+
 - For auto-fixable issues, suggest the fix but don't apply it without asking
 - Focus on real issues, not style nitpicks
 - Prioritize consistency over personal preference
+- Leave OpenCode-specific config, command, agent, skill, MCP, and plugin validation to `/audit` and repository CI

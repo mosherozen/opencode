@@ -14,15 +14,18 @@ jobs:
     name: Validate Configuration
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version: latest
+          bun-version: 1.3.14
 
       - name: Install dependencies
-        run: bun install
+        run: bun install --frozen-lockfile
+
+      - name: Validate repository structure and local Markdown references
+        run: bun run validate
 
       - name: Validate opencode.json
         run: |
@@ -47,7 +50,7 @@ jobs:
           errors=0
           for file in command/*.md; do
             agent=$(awk '/^---$/,/^---$/' "$file" | grep "^agent:" | head -1 | sed 's/agent: *//')
-            if [ -n "$agent" ] && [ ! -f "agent/${agent}.md" ]; then
+            if [ -n "$agent" ] && [ "$agent" != "general" ] && [ "$agent" != "explore" ] && [ ! -f "agent/${agent}.md" ]; then
               echo "  ✗ $(basename $file) references non-existent agent: $agent"
               errors=$((errors + 1))
             fi
@@ -73,40 +76,92 @@ jobs:
           echo "Checking skill SKILL.md files..."
           for dir in skills/*/; do
             skill_file="${dir}SKILL.md"
+            expected_name=$(basename "$dir")
             if [ -f "$skill_file" ]; then
               echo "  ✓ $skill_file exists"
             else
               echo "  ✗ Missing SKILL.md in $dir"
               exit 1
             fi
+            actual_name=$(awk '/^---$/,/^---$/' "$skill_file" | grep "^name:" | head -1 | sed 's/name: *//')
+            if [ "$actual_name" != "$expected_name" ]; then
+              echo "  ✗ $skill_file declares name '$actual_name'; expected '$expected_name'"
+              exit 1
+            fi
+            echo "  ✓ $skill_file name matches its directory"
           done
 
-      - name: Check TypeScript plugin compiles
+      - name: Validate MCP server configurations
         run: |
-          echo "Checking plugin TypeScript..."
-          bun build plugin/notification.ts --outdir /tmp/plugin-check --no-bundle 2>&1 || echo "  ⚠ Plugin build check (non-blocking)"
-          echo "  ✓ Plugin check complete"
+          echo "Checking MCP server configurations..."
+          bun -e "
+            const config = await Bun.file('opencode.json').json();
+            const mcp = config.mcp || {};
+            let errors = 0;
+
+            for (const [name, server] of Object.entries(mcp)) {
+              // Every server must have type and command
+              if (!server.type) { console.error('  ✗ ' + name + ': missing type'); errors++; }
+              if (!server.command || !Array.isArray(server.command) || server.command.length === 0) {
+                console.error('  ✗ ' + name + ': missing or empty command array'); errors++;
+              }
+              // enabled must be boolean if present
+              if ('enabled' in server && typeof server.enabled !== 'boolean') {
+                console.error('  ✗ ' + name + ': enabled must be boolean'); errors++;
+              }
+              console.log('  ✓ ' + name + ' (' + server.type + '): ' + (server.command || []).join(' '));
+            }
+
+            // Verify image-create MCP exists with required env vars
+            const imageCreate = mcp['image-create'];
+            if (!imageCreate) { console.error('  ✗ image-create MCP server not configured'); errors++; }
+            else {
+              const env = imageCreate.environment || {};
+              const required = ['PROVIDER_OPENAI_API_KEY', 'PROVIDER_OPENAI_API_URL', 'PROVIDER_OPENAI_MODEL', 'IMAGE_GEN_OUTPUT_DIR'];
+              for (const key of required) {
+                if (!env[key]) { console.error('  ✗ image-create: missing env var ' + key); errors++; }
+              }
+              if (env.PROVIDER_OPENAI_API_URL !== 'https://api.openai.com/v1/chat/completions') {
+                console.error('  ✗ image-create: unexpected API URL'); errors++;
+              }
+              if (env.IMAGE_GEN_OUTPUT_DIR !== './generated-images') {
+                console.error('  ✗ image-create: output dir should be ./generated-images'); errors++;
+              }
+            }
+
+            if (errors > 0) { console.error('Found ' + errors + ' MCP config error(s)'); process.exit(1); }
+            console.log('  ✓ All MCP configurations valid');
+          "
+
+      - name: Validate generated-images directory exists
+        run: |
+          echo "Checking generated-images directory..."
+          test -d generated-images || { echo "  ✗ generated-images directory missing"; exit 1; }
+          test -f generated-images/.gitkeep || { echo "  ✗ generated-images/.gitkeep missing"; exit 1; }
+          echo "  ✓ generated-images directory exists with .gitkeep"
+
+      - name: Check TypeScript plugin compiles
+        run: bun run compile:plugin
 
   markdown-lint:
     name: Markdown Lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Lint Markdown files
-        uses: DavidAnson/markdownlint-cli2-action@v18
+        uses: DavidAnson/markdownlint-cli2-action@21c1be1b93ad9ed58fa840aacc3f279cde2a72ff # v24.2.0
         with:
           globs: |
             **/*.md
             !node_modules/**
-        continue-on-error: true  # TODO: Remove continue-on-error after initial markdown cleanup pass
 
   count-report:
     name: Configuration Report
     runs-on: ubuntu-latest
     needs: [validate]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Generate config report
         run: |
@@ -118,6 +173,7 @@ jobs:
           echo "| Commands | $(ls command/*.md 2>/dev/null | wc -l | tr -d ' ') |"
           echo "| Skills | $(ls -d skills/*/ 2>/dev/null | wc -l | tr -d ' ') |"
           echo "| Plugins | $(ls plugin/*.ts 2>/dev/null | wc -l | tr -d ' ') |"
+          echo "| MCP Servers | $(jq '.mcp | keys | length' opencode.json) |"
           echo ""
           echo "### Agents by Model"
           echo '```'

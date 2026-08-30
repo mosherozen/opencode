@@ -6,12 +6,8 @@ labels: enhancement
 
 ## Description
 
-
 ## Use Case
-
 
 ## Proposed Solution
 
-
 ## Alternatives Considered
-

@@ -425,7 +425,7 @@ func (m *MockUserRepository) SaveUser(ctx context.Context, user *User) error {
 ## Quick Reference
 
 | Pattern | Use Case | Key Principle |
-|---------|----------|---------------|
+| --------- | ---------- | --------------- |
 | Small interfaces | Flexibility | Single-method interfaces |
 | Accept interfaces | Testability | Depend on abstractions |
 | Return structs | Clarity | Concrete return types |

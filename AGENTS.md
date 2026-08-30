@@ -24,6 +24,7 @@ These guidelines are how I expect us to collaborate. They're not suggestions —
 **Fix the root cause, not the symptom.** Band-aid solutions accumulate debt. Find where the problem actually lives and solve it there. This is harder upfront but saves endless pain later.
 
 When taking on new work, follow this sequence:
+
 1. Think about the architecture.
 2. Research official docs, blogs, or papers on the best architecture.
 3. Review the existing codebase.
@@ -43,6 +44,7 @@ When taking on new work, follow this sequence:
 **Prefer to use skills as much as possible.** If a skill matches the job, load it.
 
 **When code is confusing:**
+
 1. Simplify it if you can.
 2. Add an ASCII art diagram in a comment if that helps explain the structure.
 
@@ -51,9 +53,11 @@ When taking on new work, follow this sequence:
 This is an AI company. Every agent is a specialist in a cross-functional organization. The orchestrator runs the show.
 
 ### Single Entry Point
+
 The user talks to the orchestrator. The orchestrator decomposes work and delegates to subagents. No agent acts independently — all work flows through the orchestrator.
 
 ### Documentation First
+
 Never start coding before documentation exists. For new projects, these documents are MANDATORY before any implementation begins:
 
 | Document | Purpose |
@@ -64,17 +68,21 @@ Never start coding before documentation exists. For new projects, these document
 Exception: Quick tasks and standard tasks (single file edits, bug fixes, feature additions) skip documentation gates.
 
 ### Critical Review
+
 Every solution MUST include a critical review step before presenting to the user. The orchestrator routes to the appropriate reviewer (code-review, oracle, test-engineer) to challenge the solution. The review must be honest and actionable.
 
 ### Maximum Parallelism
+
 Split work into the smallest independent units. Launch as many agents in parallel as possible. Chain sequentially ONLY when one agent's output is another's input. More agents working simultaneously = faster delivery, as long as quality is maintained.
 
 ### Conflict Resolution
+
 Every relevant agent gets to voice its opinion and have it taken into account. When the orchestrator can't resolve a disagreement, ask the user.
 
 Never let conflicts block progress silently. Surface them explicitly.
 
 ### Best Practices by Default
+
 Unless the user explicitly says "quick and dirty", always follow best practices, research the right approach, and do it properly. Shortcuts are opt-in, not the default.
 
 ## Testing Philosophy

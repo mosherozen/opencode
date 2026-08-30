@@ -1,6 +1,6 @@
 ---
 name: terraform
-description: Terraform Infrastructure as Code patterns for Azure deployments. Use when provisioning Azure infrastructure, managing state, or planning/applying Terraform changes.
+description: Use when provisioning Azure infrastructure with Terraform, managing remote state, reviewing plans, or applying infrastructure changes safely.
 ---
 
 # Terraform IaC Skill
@@ -15,7 +15,7 @@ Patterns and best practices for managing infrastructure with Terraform, focused 
 
 ## Project Structure
 
-```
+```text
 infrastructure/
 ├── environments/
 │   ├── dev/
@@ -37,14 +37,19 @@ infrastructure/
 ## Azure Best Practices
 
 ### State Management
+
 - Use Azure Storage Account for remote state
 - Enable state locking with Azure Blob lease
+- Enable encryption at rest on the storage account (mandatory — state files may contain secrets)
+- Use SAS tokens with minimum required permissions for state access
 - Separate state files per environment
 - Never commit `.tfstate` files
 
 ### Resource Naming
+
 - Follow Azure naming conventions: `<resource-type>-<workload>-<environment>-<region>-<instance>`
 - Use locals for consistent naming:
+
 ```hcl
 locals {
   name_prefix = "${var.project}-${var.environment}-${var.region}"
@@ -52,6 +57,7 @@ locals {
 ```
 
 ### Security
+
 - Use Azure Key Vault for secrets
 - Enable managed identities over service principals
 - Use Private Endpoints where possible
@@ -59,6 +65,7 @@ locals {
 - Use Network Security Groups with least privilege
 
 ### Cost Control
+
 - Tag all resources: `environment`, `project`, `owner`, `cost-center`
 - Use `prevent_destroy` lifecycle on critical resources
 - Right-size VMs — start small, scale up
@@ -68,6 +75,7 @@ locals {
 ## Workflow
 
 ### Plan -> Review -> Apply
+
 1. `terraform init` — initialize providers and modules
 2. `terraform plan -out=tfplan` — always save plan to file
 3. Review the plan carefully — check for destroys
@@ -75,6 +83,7 @@ locals {
 5. Verify resources in Azure portal or CLI
 
 ### Destroy (careful!)
+
 1. `terraform plan -destroy -out=tfplan`
 2. Review VERY carefully
 3. `terraform apply tfplan`
@@ -82,6 +91,7 @@ locals {
 ## Common Patterns
 
 ### Resource Group + VNet
+
 ```hcl
 resource "azurerm_resource_group" "main" {
   name     = "${local.name_prefix}-rg"
@@ -99,6 +109,7 @@ resource "azurerm_virtual_network" "main" {
 ```
 
 ### Container Registry
+
 ```hcl
 resource "azurerm_container_registry" "main" {
   name                = replace("${local.name_prefix}acr", "-", "")
@@ -111,6 +122,7 @@ resource "azurerm_container_registry" "main" {
 ```
 
 ## Guardrails
+
 - Always run `terraform plan` before `apply`
 - Never `apply` without reviewing the plan
 - Use `-target` sparingly — prefer full plans

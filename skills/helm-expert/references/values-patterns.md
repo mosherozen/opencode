@@ -189,6 +189,7 @@ networkPolicy:
 ## Environment-Specific Values
 
 **values-dev.yaml:**
+
 ```yaml
 replicaCount: 1
 resources:
@@ -203,6 +204,7 @@ config:
 ```
 
 **values-production.yaml:**
+
 ```yaml
 replicaCount: 5
 autoscaling:

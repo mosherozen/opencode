@@ -24,6 +24,7 @@ Run `/business-review` if you want cross-functional business input before procee
 ## Phase 2: Implementation
 
 Only after documentation is complete:
+
 1. Break the work into the smallest independent tasks
 2. Launch as many @dev agents in parallel as possible
 3. Have @ux handle all UI work concurrently
@@ -33,7 +34,8 @@ Only after documentation is complete:
 
 1. @code-review — review all implementations
 2. @test-engineer — run all tests
-3. Visual verification via Playwright (mandatory for any UI work)
-4. Present final delivery summary
+3. `/security-scan` — run a security scan on all new code
+4. Visual verification via Playwright (mandatory for any UI work)
+5. Present final delivery summary
 
 If the user provided a project description in `$ARGUMENTS`, use it as the starting point for the Design Doc.

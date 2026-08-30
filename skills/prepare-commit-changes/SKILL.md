@@ -1,74 +1,83 @@
 ---
 name: prepare-commit-changes
-description: Stage specific code hunks using git hunks for selective commit preparation
+description: Use when selectively staging user-approved files or diff hunks for a commit without interactive Git prompts or disturbing existing staged changes.
 ---
 
 # Prepare Commit Changes
 
-## What I do
-
-- List all unstaged and staged hunks with their unique IDs
-- Present hunks to the user for selection
-- Stage only the hunks the user explicitly selects
-
-## When to use this
-
-Use this when the user asks to stage changes to git.
-
-## Hunk ID Format
-
-`file:@-old,len+new,len` - derived from diff `@@` headers, stable across reordering
-
-## Commands
-
-- `git hunks list` - List all unstaged hunks with unique IDs
-- `git hunks list --staged` - List already staged hunks
-- `git hunks add <hunk-id> [<hunk-id> ...]` - Stage specific hunks by their ID
+Prepare a selective staging set with stock, non-interactive Git commands. Preserve
+the working tree and anything already staged.
 
 ## Workflow
 
-1. Run `git hunks list` to show all unstaged hunks
-2. Run `git hunks list --staged` to show already staged hunks
-3. Present both lists to the user with numbered options
-4. Ask the user to select hunks to stage (accepts multiple: comma-separated, ranges, or all keyword)
-5. Run `git hunks add` with all selected hunk IDs
-6. Confirm which hunks were staged
+1. Inspect both index states:
+
+   ```bash
+   git status --short
+   git diff --no-ext-diff --
+   git diff --cached --no-ext-diff --
+   ```
+
+2. Present unstaged hunks using their file path and exact `@@` header. Show the
+   already staged diff separately so the user can distinguish it from selectable
+   unstaged work.
+
+3. Obtain an explicit selection. In non-interactive execution, use only selections
+   already stated by the user; otherwise stop before staging.
+
+4. For a whole selected file, stage it directly:
+
+   ```bash
+   git add -- path/to/file
+   ```
+
+5. For selected hunks, generate a patch from the current index-to-working-tree
+   diff, then keep only the approved hunk blocks. Preserve each selected file's
+   `diff --git`, `index`, `---`, and `+++` headers:
+
+   ```bash
+   patch_file=".opencode-selected-hunks.patch"
+   test ! -e "$patch_file"
+   git diff --no-ext-diff --binary -- path/to/file > "$patch_file"
+   ```
+
+   Edit `$patch_file` with the available file-editing tool so it contains only
+   approved `@@` blocks. A selected hunk includes its `@@` line and all following
+   context/addition/deletion lines up to the next hunk or file header. Delete the
+   patch file instead of applying it if its scope cannot be verified.
+
+6. Check and stage the patch against the index without changing the working tree:
+
+   ```bash
+   git apply --check --cached "$patch_file"
+   git apply --cached "$patch_file"
+   rm -- "$patch_file"
+   ```
+
+7. Verify the result:
+
+   ```bash
+   git diff --cached --no-ext-diff --
+   git diff --no-ext-diff --
+   git status --short
+   ```
+
+   Confirm that only approved hunks moved into the cached diff and that
+   pre-existing staged changes remain present.
 
 ## Guardrails
 
-- Only stage hunks the user explicitly selects
-- Never assume which hunks to stage without user confirmation
-- Allow multi-hunk selection in a single prompt
-- If selection is empty, stage nothing
-- Show both unstaged and staged hunks so user knows current state
-
-## Examples
-
-List hunks and stage selected ones:
-
-```
-$ git hunks list
-1. src/main.c:@-10,6+10,7
-2. src/utils.c:@-25,3+25,4
-3. tests/api.test.js:@-50,10+50,12
-
-$ git hunks list --staged
-A. src/config.c:@-5,2+5,3
-
-Select hunks to stage (e.g., "1,3" or "1-2" or "all"): 1,3
-
-$ git hunks add 'src/main.c:@-10,6+10,7' 'tests/api.test.js:@-50,10+50,12'
-Staged: src/main.c:@-10,6+10,7, tests/api.test.js:@-50,10+50,12
-```
-
-Stage from already staged hunks:
-
-```
-$ git hunks list --staged
-1. src/auth.c:@-100,5+100,6
-
-Select hunks to stage (or press Enter to skip): 1
-
-$ git hunks add 'src/auth.c:@-100,5+100,6'
-Staged: src/auth.c:@-100,5+100,6
-```
+- Stage only files or hunks the user explicitly selects.
+- Never use `git add -p`, `git reset`, `git checkout`, or another interactive or
+  destructive command as a shortcut.
+- Never overwrite an existing patch file. If `.opencode-selected-hunks.patch`
+  exists, choose another explicit repository-local filename and report it.
+- Never edit the working files to manufacture a staging state.
+- Do not use `git diff HEAD` to build the patch: it includes pre-existing staged
+  changes. Build from plain `git diff`, which represents only unstaged changes.
+- Treat binary diffs, renames, mode changes, and new/deleted files as whole-file
+  selections unless the generated patch can be reviewed and applied atomically.
+- If `git apply --check --cached` fails, stage nothing from that patch. Re-read
+  the current diff and regenerate it rather than forcing application.
+- Remove the exact patch file after success or failure; do not leave staging
+  artifacts in the repository.

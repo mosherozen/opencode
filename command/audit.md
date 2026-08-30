@@ -3,33 +3,17 @@ description: Run a full OpenCode audit
 subtask: true
 ---
 
-Run an OpenCode-native audit for this workspace.
+Load skill{{ name: "opencode-audit" }} and run its complete workflow for this workspace.
 
-Use `OPENCODE-AUDIT.md` as the scoring authority.
+Use `skills/opencode-audit/references/OPENCODE-AUDIT.md`, loaded through the skill, as the scoring authority. Do not substitute an ad hoc rubric.
 
-Scope:
-- AGENTS.md policy quality
-- OpenCode config/model/permission quality
-- agents, commands, and skills quality
-- MCP and plugin integration posture
-- formatter and runtime quality gates
+## Repository-Specific Checks
 
-Discovery:
-1. Inspect both project and global locations when available:
-   - `AGENTS.md`, `.opencode/AGENTS.md`, `~/.config/opencode/AGENTS.md`
-   - `.opencode/config.json`, `.opencode/opencode.json`, `.opencode/opencode.jsonc`
-   - `~/.config/opencode/config.json`, `~/.config/opencode/opencode.json`, `~/.config/opencode/opencode.jsonc`
-   - `.opencode/agents/*.md`, `~/.config/opencode/agents/*.md`
-   - `.opencode/commands/*.md`, `~/.config/opencode/commands/*.md`
-   - `.opencode/skills/*/SKILL.md`, `~/.config/opencode/skills/*/SKILL.md`
-   - `.claude/skills/*/SKILL.md`, `~/.claude/skills/*/SKILL.md` when present
-2. Cite exact file paths for every major finding.
+In addition to the skill's project/global discovery:
 
-Output requirements:
-1. Return total score `/100` and grade.
-2. Return category scores exactly matching the rubric.
-3. List top risks first.
-4. Provide at least 5 concrete fixes with copy-paste commands/snippets.
-5. Include a 7-day action plan with quick wins first.
+- Inspect this repository's root `opencode.json`, `AGENTS.md`, `agent/`, `command/`, `skills/`, `plugin/`, and relevant `.github/workflows/`.
+- Treat CI as the mechanical frontmatter/config validation layer: run or cite its existing checks rather than recreating them in the audit.
+- Audit semantics that CI does not prove, including model/tool/permission quality, command safety, agent and skill references, MCP/plugin posture, portability, duplication, and stale configuration.
+- Cite exact paths for every scored finding and do not invent missing files.
 
 If the user provided focus areas in `$ARGUMENTS`, prioritize those categories but still score all categories.

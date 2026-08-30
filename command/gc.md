@@ -13,5 +13,6 @@ Write a git commit message for ONLY the staged changes (not the entire branch) a
 4. Report what was the message and the reasoning behind it.
 
 ## GUARDRAILS
+
 - Do NOT stage any additional files.
 - Do NOT push the changes.

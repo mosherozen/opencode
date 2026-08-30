@@ -435,7 +435,7 @@ func Serialize[T Serializable](data T) []byte {
 ## Quick Reference
 
 | Feature | Syntax | Use Case |
-|---------|--------|----------|
+| --------- | -------- | ---------- |
 | Basic generic | `func F[T any]()` | Any type |
 | Constraint | `func F[T Constraint]()` | Restricted types |
 | Multiple params | `func F[T, U any]()` | Multiple type variables |

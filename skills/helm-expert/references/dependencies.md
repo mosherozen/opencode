@@ -39,6 +39,7 @@ helm dependency build
 ## Subchart Values
 
 **Parent values.yaml:**
+
 ```yaml
 # Configure subchart directly
 postgresql:
@@ -63,6 +64,7 @@ global:
 ## Accessing Parent Values from Subcharts
 
 **Parent's _helpers.tpl:**
+
 ```yaml
 {{- define "my-app.postgresql.host" -}}
 {{- if .Values.postgresql.enabled -}}
@@ -86,6 +88,7 @@ type: library
 ```
 
 **library-chart/templates/_deployment.tpl:**
+
 ```yaml
 {{- define "common.deployment" -}}
 apiVersion: apps/v1

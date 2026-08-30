@@ -112,13 +112,19 @@ jira issue create -tBug -s"Bug title" --web
 jira issue create -tStory -s"Summary" --template /path/to/template.md
 
 # Read description from stdin
-echo "Description here" | jira issue create -tTask -s"Summary"
+printf '%s\n' "Description here" |
+  jira issue create -tTask -s"Summary" --template -
 ```
 
-**Multi-line content:** The CLI chokes on multi-line strings. Write to `/tmp` first:
+**Multi-line content:** `--template -` reads the body template from stdin, so a
+heredoc preserves line breaks without an intermediate file:
 
 ```bash
-cat > /tmp/jira_body.md <<'EOF'
+jira issue create --no-input \
+  -tStory \
+  -pPROJ \
+  -s"Add export functionality" \
+  --template - <<'EOF'
 ## Description
 User needs ability to export data...
 
@@ -126,13 +132,13 @@ User needs ability to export data...
 - Export works for CSV
 - Export works for JSON
 EOF
-
-jira issue create --no-input \
-  -tStory \
-  -pPROJ \
-  -s"Add export functionality" \
-  -b"$(cat /tmp/jira_body.md)"
 ```
+
+For a short inline description, use `-b"Description"` or
+`--body "Description"`. If a checked-in or user-approved repository-local
+template already exists, pass its path with `--template ./path/to/body.md`.
+Run `jira issue create --help` to confirm the flags exposed by the installed
+jira-cli version.
 
 ---
 
@@ -211,7 +217,7 @@ jira sprint close SPRINT-ID
 ## Linking Issues
 
 | Relationship | Meaning |
-|--------------|---------|
+| -------------- | --------- |
 | `Blocks` | First ticket blocks second |
 | `Relates` | General relationship |
 | `Duplicate` | Same work |

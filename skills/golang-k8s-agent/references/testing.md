@@ -441,7 +441,7 @@ func ExampleKeys() {
 ## Quick Reference
 
 | Command | Description |
-|---------|-------------|
+| --------- | ------------- |
 | `go test` | Run tests |
 | `go test -v` | Verbose output |
 | `go test -run TestName` | Run specific test |
