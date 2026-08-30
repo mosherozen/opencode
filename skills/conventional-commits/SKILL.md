@@ -1,6 +1,6 @@
 ---
 name: conventional-commits
-description: Generate commit messages following conventional commit format.
+description: Use when drafting a commit message from staged changes that must follow the Conventional Commits format.
 ---
 
 # Conventional Commits
@@ -16,9 +16,11 @@ Use this when you want to commit the code changes that have been staged.
 Ask clarifying questions if some changes are unclear to you.
 
 ## Format
+
 `type(scope): description`
 
 ## Types
+
 - feat: new feature
 - fix: bug fix
 - docs: documentation
@@ -28,8 +30,11 @@ Ask clarifying questions if some changes are unclear to you.
 - chore: maintenance
 - perf: improving performance
 - ci: changing or adding CI steps
+- build: changing the build system or external dependencies
+- revert: reverting a previous commit
 
 ## Guardrails
+
 - A commit message contains ONLY plain text - no markdown, no code blocks, no formatting
 - A commit message NEVER contains triple backticks (\`\`\`) or any markdown code block syntax
 - A commit message NEVER contains any emojis or special formatting markers that suggest AI generation
@@ -38,26 +43,49 @@ Ask clarifying questions if some changes are unclear to you.
 - A commit message MUST be title-only unless the change complexity absolutely requires additional context. When in doubt, use title-only.
 
 ## When to Add a Body
+
 Add a body ONLY when:
+
 - The title cannot explain WHY the change was made
 - Multiple independent changes are included in one commit
 - Breaking changes need detailed explanation
 - Complex migration steps are required
 
 DO NOT add a body for:
+
 - Simple refactors that the title clearly describes
 - Single-file changes with obvious intent
 - Documentation updates with clear scope
 
+## Machine-Readable Footers
+
+Add footers only when they carry release or issue-tracking metadata. Separate
+them from the title or body with a blank line, and put each footer on its own
+line.
+
+- `BREAKING CHANGE: describe the incompatible behavior and migration` records a breaking change. Keep the token exactly uppercase.
+- `Closes #123` records an issue that the commit resolves.
+- `Refs #456` records a related issue without claiming resolution.
+- Never invent issue numbers or add a closing footer unless the change actually resolves that issue.
+
+A footer does not require a prose body. If there is no body, place one blank
+line between the title and the first footer.
+
 ## Common Mistakes to Avoid
+
 WRONG: "feat(api): add user authentication
 Adds login functionality for users"
+
 - Title already says it all, body is redundant
 
 RIGHT: "feat(api): add user authentication"
+
 - Clear, concise, no redundant body
 
 ## Examples
+
 - `chore(deps): update dependencies`
+- `build(deps): update lockfile`
 - `fix(api): resolve authentication bug`
 - `refactor(database): optimize query performance`
+- `revert(auth): restore password login`

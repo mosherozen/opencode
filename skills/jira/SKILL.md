@@ -11,9 +11,9 @@ Natural language interaction with Jira. Supports multiple backends.
 
 **Run this check first** to determine which backend to use:
 
-```
+```text
 1. Check if jira CLI is available:
-   → Run: which jira
+   → Run: command -v jira
    → If found: USE CLI BACKEND
 
 2. If no CLI, check for Atlassian MCP:
@@ -25,7 +25,7 @@ Natural language interaction with Jira. Supports multiple backends.
 ```
 
 | Backend | When to Use | Reference |
-|---------|-------------|-----------|
+| --------- | ------------- | ----------- |
 | **CLI** | `jira` command available | `references/commands.md` |
 | **MCP** | Atlassian MCP tools available | `references/mcp.md` |
 | **None** | Neither available | Guide to install CLI |
@@ -37,7 +37,7 @@ Natural language interaction with Jira. Supports multiple backends.
 > Skip this section if using MCP backend.
 
 | Intent | Command |
-|--------|---------|
+| -------- | --------- |
 | View issue | `jira issue view ISSUE-KEY` |
 | List my issues | `jira issue list -a$(jira me)` |
 | My in-progress | `jira issue list -a$(jira me) -s"In Progress"` |
@@ -57,7 +57,7 @@ Natural language interaction with Jira. Supports multiple backends.
 > Skip this section if using CLI backend.
 
 | Intent | MCP Tool |
-|--------|----------|
+| -------- | ---------- |
 | Search issues | `mcp__atlassian__searchJiraIssuesUsingJql` |
 | View issue | `mcp__atlassian__getJiraIssue` |
 | Create issue | `mcp__atlassian__createJiraIssue` |
@@ -87,20 +87,23 @@ See `references/mcp.md` for full MCP patterns.
 Issue keys follow the pattern: `[A-Z]+-[0-9]+` (e.g., PROJ-123, ABC-1).
 
 When a user mentions an issue key in conversation:
+
 - **CLI:** `jira issue view KEY` or `jira open KEY`
-- **MCP:** `mcp__atlassian__jira_get_issue` with the key
+- **MCP:** `mcp__atlassian__getJiraIssue` with the key
 
 ---
 
 ## Workflow
 
 **Creating tickets:**
+
 1. Research context if user references code/tickets/PRs
 2. Draft ticket content
 3. Review with user
 4. Create using appropriate backend
 
 **Updating tickets:**
+
 1. Fetch issue details first
 2. Check status (careful with in-progress tickets)
 3. Show current vs proposed changes
@@ -153,7 +156,7 @@ Ask yourself:
 
 If neither CLI nor MCP is available, guide the user:
 
-```
+```text
 To use Jira, you need one of:
 
 1. **jira CLI** (recommended):
@@ -171,25 +174,28 @@ To use Jira, you need one of:
 ## Deep Dive
 
 **LOAD reference when:**
+
 - Creating issues with complex fields or multi-line content
 - Building JQL queries beyond simple filters
 - Troubleshooting errors or authentication issues
 - Working with transitions, linking, or sprints
 
 **Do NOT load reference for:**
+
 - Simple view/list operations (Quick Reference above is sufficient)
 - Basic status checks (`jira issue view KEY`)
 - Opening issues in browser
 
 | Task | Load Reference? |
-|------|-----------------|
+| ------ | ----------------- |
 | View single issue | No |
 | List my tickets | No |
-| Create with description | **Yes** — CLI needs `/tmp` pattern |
+| Create with description | **Yes** — use the CLI stdin pattern |
 | Transition issue | **Yes** — need transition ID workflow |
 | JQL search | **Yes** — for complex queries |
-| Link issues | **Yes** — MCP limitation, need script |
+| Link issues | **Yes** — use the CLI or Jira REST API |
 
 References:
+
 - CLI patterns: `references/commands.md`
 - MCP patterns: `references/mcp.md`

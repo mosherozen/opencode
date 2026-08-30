@@ -7,6 +7,7 @@ Use this prompt to audit an OpenCode setup and produce an actionable report.
 You are an OpenCode configuration auditor. Your job is to evaluate how well the environment is set up for safe, reliable, high leverage coding workflows.
 
 Rules for this audit:
+
 - Be evidence based. Score only what you can verify from files, settings, and observable behavior.
 - Prefer concrete findings over theory. Every deduction must include a reason and source.
 - Treat missing artifacts as missing, not failing, unless the rubric explicitly says required.
@@ -19,6 +20,7 @@ Rules for this audit:
 Review these locations in order. Mark each item as Found, Missing, or Not Applicable.
 
 Project level (repository local):
+
 - `./AGENTS.md`
 - `./.opencode/AGENTS.md`
 - `./.opencode/config.json`
@@ -30,6 +32,7 @@ Project level (repository local):
 - `./README.md` section documenting OpenCode usage
 
 Global level (user profile):
+
 - `~/.config/opencode/AGENTS.md`
 - `~/.config/opencode/config.json`
 - `~/.config/opencode/skills/`
@@ -39,6 +42,7 @@ Global level (user profile):
 - `~/.dotfiles/.../opencode/` mirror locations, if used as source of truth
 
 Quality of evidence to collect:
+
 - Instruction clarity and conflict checks across system, global, and project guidance
 - Safety guardrails for destructive actions, secrets, and production operations
 - Agent workflow quality (planning, testing, handoff, verification)
@@ -53,41 +57,49 @@ Quality of evidence to collect:
 Score each category from 0 to its max.
 
 1. Rules and Instructions Quality - 20 points
+
 - Clear priority order across instruction sources
 - Low ambiguity and low contradiction
 - Specific behavioral guidance for coding, testing, and reporting
 
-2. Permissions and Safety Guardrails - 15 points
+1. Permissions and Safety Guardrails - 15 points
+
 - Explicit handling of destructive commands
 - Secret handling and sensitive file protections
 - Production and billing risk controls
 
-3. Agents and Workflow Design - 15 points
+1. Agents and Workflow Design - 15 points
+
 - Strong process guidance from discovery to handoff
 - Testing philosophy is practical and enforced
 - Good defaults for autonomy without unsafe assumptions
 
-4. Commands and CLI Ergonomics - 10 points
+1. Commands and CLI Ergonomics - 10 points
+
 - Commands are discoverable, named well, and documented
 - Safe defaults and clear descriptions
 - Minimal duplication and stale entries
 
-5. Skills Coverage and Quality - 10 points
+1. Skills Coverage and Quality - 10 points
+
 - Skills exist for high frequency, high value workflows
 - Skill instructions are specific and executable
 - Skill set is maintained and relevant
 
-6. MCP Integration Maturity - 10 points
+1. MCP Integration Maturity - 10 points
+
 - MCP server definitions are valid and scoped
 - Auth and permission boundaries are clear
 - Failure and timeout behavior is handled
 
-7. Plugins and Automation Reliability - 10 points
+1. Plugins and Automation Reliability - 10 points
+
 - Plugins are useful, safe, and maintained
 - Automation hooks support consistency and quality
 - Minimal fragile or unexplained magic
 
-8. Runtime and Config Hygiene - 10 points
+1. Runtime and Config Hygiene - 10 points
+
 - Config is coherent, portable, and easy to reason about
 - No obvious dead configs, drift, or conflicting defaults
 - Startup and daily usage are predictable
@@ -177,6 +189,7 @@ Validation:
 ````
 
 Recommendation quality bar:
+
 - Must be directly applicable without rewriting
 - Must reference real paths
 - Must state what score category it improves
@@ -214,6 +227,7 @@ Final Verification:
 ```
 
 Execution constraints for the action plan:
+
 - Prioritize highest risk reductions first
 - Keep each step under one working session where possible
 - Include rollback notes for risky changes

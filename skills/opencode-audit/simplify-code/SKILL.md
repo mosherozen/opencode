@@ -1,6 +1,6 @@
 ---
 name: simplify-code
-description: Proactively simplify recently modified code while preserving exact behavior.
+description: Use when simplifying recently modified code for clarity and maintainability while preserving exact behavior.
 ---
 
 # Simplify Code

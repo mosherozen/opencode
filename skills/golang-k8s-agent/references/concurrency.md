@@ -323,7 +323,7 @@ func pipeline(ctx context.Context, input <-chan int) <-chan int {
 ## Quick Reference
 
 | Pattern | Use Case | Key Points |
-|---------|----------|------------|
+| --------- | ---------- | ------------ |
 | Worker Pool | Bounded concurrency | Limit goroutines, reuse workers |
 | Fan-out/Fan-in | Parallel processing | Distribute work, merge results |
 | Pipeline | Stream processing | Chain transformations |

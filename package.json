@@ -1,5 +1,14 @@
 {
+  "name": "opencode-config",
+  "private": true,
+  "description": "Reproducible OpenCode configuration, automation, and local plugins",
+  "packageManager": "bun@1.3.14",
+  "scripts": {
+    "validate": "bun scripts/validate-repository.ts",
+    "compile:plugin": "bun build plugin/notification.ts --target=bun --no-bundle --outfile=/dev/null",
+    "check": "bun run validate && bun run compile:plugin"
+  },
   "dependencies": {
-    "@opencode-ai/plugin": "1.2.10"
+    "@opencode-ai/plugin": "1.18.18"
   }
 }

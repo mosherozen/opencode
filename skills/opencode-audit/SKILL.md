@@ -1,6 +1,6 @@
 ---
 name: opencode-audit
-description: Audit OpenCode configuration quality, safety, and operability with a 100-point rubric and concrete remediations.
+description: Use when auditing OpenCode configuration quality, safety, permissions, agents, commands, skills, MCP servers, or plugins with a scored rubric and concrete remediations.
 ---
 
 # OpenCode Audit Skill

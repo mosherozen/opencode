@@ -1,6 +1,6 @@
 ---
-name: helm-chart-patterns
-description: Helm chart development patterns for packaging and deploying Kubernetes applications. Use when creating reusable Helm charts, managing multi-environment deployments, or building application catalogs for Kubernetes.
+name: helm-expert
+description: Use when creating, testing, packaging, or troubleshooting Helm charts, chart dependencies, hooks, Helmfile orchestration, and multi-environment Kubernetes deployments.
 ---
 
 # Helm Chart Patterns
@@ -22,19 +22,22 @@ Expert guidance for developing production-grade Helm charts covering chart struc
 ## Core Concepts
 
 ### Chart Types
+
 - **Application charts**: Standard deployable charts for your services
 - **Library charts**: Reusable template helpers (not directly installable)
 
 ### Key Files
+
 | File | Purpose |
-|------|---------|
+| ------ | --------- |
 | `Chart.yaml` | Metadata, version, dependencies |
 | `values.yaml` | Default configuration |
 | `values.schema.json` | Input validation |
-| `templates/_helpers.tpl` | Reusable template functions |
-| `templates/*.yaml` | Kubernetes manifests |
+| `_helpers.tpl` in the chart template directory | Reusable template functions |
+| Manifest files in the chart template directory | Kubernetes resources |
 
 ### Template Essentials
+
 - **Quote strings**: `{{ .Values.name | quote }}`
 - **Indent properly**: `{{- toYaml . | nindent 4 }}`
 - **Use helpers**: `{{ include "my-app.fullname" . }}`
@@ -44,15 +47,15 @@ Expert guidance for developing production-grade Helm charts covering chart struc
 
 | Task | Load reference |
 | --- | --- |
-| Chart structure & Chart.yaml | `skills/helm-chart-patterns/references/chart-structure.md` |
-| Values file patterns | `skills/helm-chart-patterns/references/values-patterns.md` |
-| Template patterns & functions | `skills/helm-chart-patterns/references/template-patterns.md` |
-| Dependencies & subcharts | `skills/helm-chart-patterns/references/dependencies.md` |
-| Hooks & lifecycle | `skills/helm-chart-patterns/references/hooks.md` |
-| Testing patterns | `skills/helm-chart-patterns/references/testing.md` |
-| Packaging & distribution | `skills/helm-chart-patterns/references/packaging.md` |
-| Helmfile multi-chart | `skills/helm-chart-patterns/references/helmfile.md` |
-| Best practices checklist | `skills/helm-chart-patterns/references/best-practices.md` |
+| Chart structure & Chart.yaml | [references/chart-structure.md](references/chart-structure.md) |
+| Values file patterns | [references/values-patterns.md](references/values-patterns.md) |
+| Template patterns & functions | [references/template-patterns.md](references/template-patterns.md) |
+| Dependencies & subcharts | [references/dependencies.md](references/dependencies.md) |
+| Hooks & lifecycle | [references/hooks.md](references/hooks.md) |
+| Testing patterns | [references/testing.md](references/testing.md) |
+| Packaging & distribution | [references/packaging.md](references/packaging.md) |
+| Helmfile multi-chart | [references/helmfile.md](references/helmfile.md) |
+| Best practices checklist | [references/best-practices.md](references/best-practices.md) |
 
 ## Workflow
 
@@ -97,8 +100,8 @@ helm push my-app-1.0.0.tgz oci://registry.example.com/charts
 
 ## Resources
 
-- **Helm Documentation**: https://helm.sh/docs/
-- **Chart Template Guide**: https://helm.sh/docs/chart_template_guide/
-- **Best Practices**: https://helm.sh/docs/chart_best_practices/
-- **Helmfile**: https://github.com/helmfile/helmfile
-- **Chart Testing**: https://github.com/helm/chart-testing
+- **Helm Documentation**: <https://helm.sh/docs/>
+- **Chart Template Guide**: <https://helm.sh/docs/chart_template_guide/>
+- **Best Practices**: <https://helm.sh/docs/chart_best_practices/>
+- **Helmfile**: <https://github.com/helmfile/helmfile>
+- **Chart Testing**: <https://github.com/helm/chart-testing>

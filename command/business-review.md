@@ -12,7 +12,7 @@ Run a Business Review. Launch ALL business agents in parallel to assess the curr
 
 Collect their assessments and present a consolidated **Business Review Report**:
 
-```
+```text
 ## Business Review Report
 
 ### CFO Assessment

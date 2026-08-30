@@ -72,6 +72,7 @@ releases:
 ## Multi-Environment Configuration
 
 **environments.yaml:**
+
 ```yaml
 environments:
   development:

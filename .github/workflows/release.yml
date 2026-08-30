@@ -13,23 +13,22 @@ jobs:
     name: Create Release
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
       - name: Generate changelog
         id: changelog
         run: |
-          # Get previous tag
-          PREV_TAG=$(git tag --sort=-v:refname | head -2 | tail -1)
-          CURRENT_TAG=${GITHUB_REF#refs/tags/}
+          CURRENT_TAG="${GITHUB_REF_NAME}"
+          PREV_TAG="$(git describe --tags --abbrev=0 "${CURRENT_TAG}^" 2>/dev/null || true)"
 
           echo "## Changes in ${CURRENT_TAG}" > changelog.md
           echo "" >> changelog.md
 
           if [ -n "$PREV_TAG" ]; then
             echo "### Commits" >> changelog.md
-            git log ${PREV_TAG}..${CURRENT_TAG} --pretty=format:"- %s (%h)" >> changelog.md
+            git log "${PREV_TAG}..${CURRENT_TAG}" --pretty=format:"- %s (%h)" >> changelog.md
           else
             echo "### Initial Release" >> changelog.md
             git log --pretty=format:"- %s (%h)" >> changelog.md
@@ -43,7 +42,7 @@ jobs:
           echo "- **Skills:** $(ls -d skills/*/ | wc -l | tr -d ' ')" >> changelog.md
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3d0d9888cb7fd7b750713d6e236d1fcb99157228 # v3.0.2
         with:
           body_path: changelog.md
           generate_release_notes: true

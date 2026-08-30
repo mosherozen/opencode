@@ -35,7 +35,7 @@ The user's arguments are available in `$ARGUMENTS`. If arguments specify a path 
 
 2. Generate a Security Report:
 
-   ```
+   ```text
    ## Security Scan Report
 
    **Scan Date:** [date]
@@ -68,6 +68,7 @@ The user's arguments are available in `$ARGUMENTS`. If arguments specify a path 
    - Recommended fix with code example
 
 ## Guardrails
+
 - Never modify code during a scan — this is read-only
 - Never expose actual secrets in the report — redact them
 - Always check git history for leaked secrets

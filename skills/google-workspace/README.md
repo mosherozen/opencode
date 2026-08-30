@@ -1,95 +1,56 @@
-# Google Workspace APIs
+# Google Workspace Skill
 
-**Status**: Production Ready
-**Last Updated**: 2026-01-03
+## Current Implemented Scope
 
-## Auto-Trigger Keywords
+This directory currently provides two implemented resources:
 
-### General
-- google workspace, google workspace api, google apis
-- google oauth, google service account, domain-wide delegation
-- google api rate limit, google quota exceeded, 429 error
+1. [OAuth Worker template](templates/oauth-worker.ts) - A Cloudflare Worker
+   starting point for user OAuth 2.0, one-time state validation, refresh-token
+   storage in KV, session cookies, and token refresh.
+2. [Google Chat API reference](references/chat-api.md) - Guidance for incoming
+   webhooks, Chat app events, Cards v2, request verification, spaces,
+   memberships, and reactions.
 
-### Gmail
-- gmail api, gmail integration, email automation
-- gmail labels, gmail threads, gmail attachments
-- gmail mcp, gmail push notifications
+The routing instructions and shared safety rules are in
+[SKILL.md](SKILL.md).
 
-### Calendar
-- google calendar, calendar api, calendar events
-- recurring events, free busy, calendar sharing
-- calendar mcp, event scheduling
+## When It Applies
 
-### Drive
-- google drive, drive api, file upload
-- drive permissions, drive sharing, file search
-- drive mcp, file storage
+Use this skill for:
 
-### Sheets
-- google sheets, sheets api, spreadsheet
-- a1 notation, sheets batch update, cell formatting
-- sheets mcp, spreadsheet automation
+- Google Workspace user OAuth in a Cloudflare Worker
+- OAuth callback, refresh-token, or scope troubleshooting
+- Google Chat webhooks and HTTP endpoint apps
+- Google Chat Cards v2 and interaction events
+- Google Chat REST operations covered by the local reference
 
-### Docs
-- google docs, docs api, document generation
-- docs mcp, document automation
+The local examples are starting points. Adapt scopes, application
+authorization, storage, error handling, and deployment settings to the target
+system.
 
-### Chat
-- google chat, google chat api, google spaces
-- chat bot, chat webhooks, cards v2
-- chat mcp, interactive cards, chat forms
+## Roadmap
 
-### Meet
-- google meet, meet api, video conferencing
-- meet mcp, meeting scheduling
+Dedicated local guides are not yet implemented for:
 
-### Forms
-- google forms, forms api, form responses
-- forms mcp, survey automation
+- Gmail
+- Calendar
+- Drive
+- Sheets
+- Docs
+- Meet
+- Forms
+- Tasks
+- Admin SDK
+- People API
 
-### Tasks
-- google tasks, tasks api, task management
-- tasks mcp, todo automation
+Until those guides exist, use the relevant
+[official Google Workspace documentation](https://developers.google.com/workspace).
+The OAuth template contains one Gmail labels request only as an authentication
+example; it is not a Gmail API guide.
 
-### Admin
-- google admin, admin sdk, user management
-- group management, domain admin
-- admin mcp, workspace admin
+## Dependencies
 
-## What This Skill Does
-
-Comprehensive guide for building integrations with all Google Workspace APIs. Covers OAuth 2.0, service accounts, rate limits, batch operations, and Cloudflare Workers patterns.
-
-## Core Capabilities
-
-**Shared Patterns:**
-- OAuth 2.0 with refresh tokens
-- Service account authentication
-- Domain-wide delegation
-- Rate limit handling with exponential backoff
-- Batch request patterns
-
-**APIs Covered:**
-- Gmail, Calendar, Drive, Sheets, Docs
-- Chat, Meet, Forms, Tasks
-- Admin SDK, People API
-
-## Quick Start
-
-```bash
-# No npm packages required - use fetch API directly
-# Just need jose for service account JWT signing
-npm install jose
-```
-
-See [SKILL.md](SKILL.md) for complete documentation.
-
-## Token Savings
-
-- **Manual research**: ~15k tokens per API
-- **With Skill**: ~3k tokens (shared patterns) + ~2k per API
-- **Savings**: ~60-70%
-
-## Production Tested
-
-Built from real MCP server implementations for Google Workspace APIs.
+- The OAuth template targets Cloudflare Workers and requires a KV binding.
+- The Chat request-verification example uses `jose`.
+- API enablement, credentials, scopes, and administrator approval depend on the
+  integration being built.

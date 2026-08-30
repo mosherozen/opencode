@@ -1,21 +1,34 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "plugin": [
-    "opencode-gemini-auth@latest",
-    "opencode-supermemory@latest"
+    "opencode-gemini-auth@1.4.15",
+    "opencode-supermemory@2.0.12"
   ],
   "mcp": {
     "playwright": {
       "type": "local",
       "command": [
-        "npx",
-        "@playwright/mcp@latest"
+        "bunx",
+        "@playwright/mcp@0.0.79"
       ],
       "enabled": true
     },
     "github": {
-      "type": "remote",
-      "url": "https://api.githubcopilot.com/mcp/",
+      "type": "local",
+      "command": [
+        "docker",
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "-e",
+        "GITHUB_TOOLSETS=repos,issues,pull_requests,actions",
+        "ghcr.io/github/github-mcp-server:v1.10.1@sha256:1817b57d43916532dc002bdc5f344d639bd9fb54a9148d42168458f7c3280567"
+      ],
+      "environment": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "{env:GITHUB_PERSONAL_ACCESS_TOKEN}"
+      },
       "enabled": true
     },
     "terraform": {
@@ -25,15 +38,15 @@
         "run",
         "--rm",
         "-i",
-        "hashicorp/terraform-mcp-server:0.4.0"
+        "hashicorp/terraform-mcp-server:1.2.0@sha256:bd095e2b442a2cb61255fe4db52f9e824f35d307a2044784c95d37a93f18d324"
       ],
       "enabled": true
     },
     "kubernetes": {
       "type": "local",
       "command": [
-        "npx",
-        "@strowk/mcp-k8s"
+        "bunx",
+        "@strowk/mcp-k8s@0.6.1"
       ],
       "enabled": true
     },
@@ -41,8 +54,24 @@
       "type": "local",
       "command": [
         "uvx",
-        "mcp-server-docker"
+        "mcp-server-docker==0.3.0"
       ],
+      "enabled": true
+    },
+    "image-create": {
+      "type": "local",
+      "command": [
+        "bunx",
+        "image-create-mcp@1.2.0"
+      ],
+      "environment": {
+        "PROVIDER_OPENAI_API_KEY": "{env:OPENAI_API_KEY}",
+        "PROVIDER_OPENAI_API_URL": "https://api.openai.com/v1/chat/completions",
+        "PROVIDER_OPENAI_MODEL": "gpt-image-1",
+        "IMAGE_GEN_OUTPUT_DIR": "./generated-images",
+        "IMAGE_GEN_FILENAME_PREFIX": "opencode",
+        "IMAGE_GEN_OVERWRITE": "suffix"
+      },
       "enabled": true
     }
   }

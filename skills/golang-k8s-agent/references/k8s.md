@@ -267,7 +267,7 @@ defer func() {
 
 ## Output Format
 
-```markdown
+```text
 ## K8s Agent Update
 
 ### Summary
@@ -275,11 +275,13 @@ defer func() {
 - [Controller behavior or reliability gain]
 
 ### Code
-```go
+~~~go
 [Go code]
-```
+~~~
 
 ### Notes
+
 - [Assumptions]
 - [Next steps]
+
 ```

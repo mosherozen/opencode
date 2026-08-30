@@ -2,7 +2,7 @@
 
 ## Standard Chart Layout
 
-```
+```text
 my-app/
 ├── Chart.yaml              # Chart metadata (required)
 ├── Chart.lock              # Dependency lock file (generated)
